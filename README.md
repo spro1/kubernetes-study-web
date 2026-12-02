@@ -4,7 +4,7 @@
 
 **See how Kubernetes actually works, one animated step at a time.**
 
-What happens after `kubectl apply`? 75 interactive lessons take you from cloud basics to Kubernetes internals, GPUs/NPUs on Kubernetes and LLM serving. Each step shows which components join in and where each request travels.
+What happens after `kubectl apply`? 149 interactive lessons take you from cloud basics to Kubernetes internals, GPUs/NPUs on Kubernetes and LLM serving. Each step shows which components join in and where each request travels.
 
 ### 👉 [Open the site: spro1.github.io/kubernetes-study-web](https://spro1.github.io/kubernetes-study-web/)
 
@@ -69,7 +69,7 @@ Code: [MIT](LICENSE). Lesson content: [CC BY 4.0](LICENSE-CONTENT.md). Share and
 
 ## 한국어
 
-**쿠버네티스가 실제로 움직이는 모습을 단계별 애니메이션으로 배운다.** 클라우드 기초부터 쿠버네티스 내부, GPU·NPU와 LLM 서빙까지 75개 레슨이 있다. 설치 없이 [한국어 사이트](https://spro1.github.io/kubernetes-study-web/ko/)에서 바로 볼 수 있다. 틀린 내용 제보와 레슨 제안은 이슈로 남겨 주세요.
+**쿠버네티스가 실제로 움직이는 모습을 단계별 애니메이션으로 배운다.** 클라우드 기초부터 쿠버네티스 내부, GPU·NPU와 LLM 서빙까지 149개 레슨이 있다. 설치 없이 [한국어 사이트](https://spro1.github.io/kubernetes-study-web/ko/)에서 바로 볼 수 있다. 틀린 내용 제보와 레슨 제안은 이슈로 남겨 주세요.
 
 ---
 
