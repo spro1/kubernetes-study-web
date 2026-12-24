@@ -1,4 +1,5 @@
 import React, {useEffect} from 'react';
+import clsx from 'clsx';
 import Content from '@theme-original/DocItem/Content';
 import Head from '@docusaurus/Head';
 import {useDoc} from '@docusaurus/plugin-content-docs/client';
@@ -55,7 +56,7 @@ export default function ContentWrapper(props) {
         </span>
         <div className={styles.bar} aria-hidden="true">
           {track.lessons.map((l, k) => (
-            <span key={l} className={[k === index && styles.here, ready && done.has(l) && styles.filled].filter(Boolean).join(' ')} />
+            <span key={l} className={clsx(k === index && styles.here, ready && done.has(l) && styles.filled)} />
           ))}
         </div>
         <span className={styles.count}>

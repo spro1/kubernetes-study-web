@@ -18,8 +18,17 @@ function paint() {
 
 if (ExecutionEnvironment.canUseDOM) {
   window.addEventListener('k8sflow:progress', paint);
-  // 사이드바 카테고리를 펼칠 때 새로 그려지는 링크도 칠한다.
-  new MutationObserver(() => paint()).observe(document.documentElement, {childList: true, subtree: true});
+  // 사이드바 카테고리를 펼칠 때 새로 그려지는 링크도 칠한다. 문서 전체를 보되(사이드바는 페이지를 옮기면 새로 만들어진다)
+  // 레슨 애니메이션이 DOM 을 바꿀 때마다 칠하지 않도록 한 프레임에 한 번만 한다.
+  let queued = false;
+  new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      paint();
+    });
+  }).observe(document.documentElement, {childList: true, subtree: true});
 }
 
 export function onRouteDidUpdate() {

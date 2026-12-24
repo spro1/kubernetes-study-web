@@ -1,4 +1,5 @@
 import React from 'react';
+import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {Icon} from './lessonIcons';
@@ -49,7 +50,7 @@ export default function LessonCard({no, to, track = 'k8s', icon, title, duration
     </>
   );
 
-  const cls = `${styles.card} ${to ? '' : styles.planned} ${done ? styles.isDone : ''}`;
+  const cls = clsx(styles.card, !to && styles.planned, done && styles.isDone);
   // 트랙 색은 src/data/tracks.js 한 곳에서 온다.
   const color = TRACKS.find((t) => t.key === track)?.color ?? '#2f62c9';
   const style = {'--lc-color': color, '--lc-soft': `color-mix(in srgb, ${color} 14%, var(--lc-bg))`};
