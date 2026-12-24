@@ -21,9 +21,16 @@ function write(key, value) {
   window.dispatchEvent(new Event(EVENT));
 }
 
-export const getDone = () => new Set(read(KEY, []));
+// 저장된 값이 배열·객체가 아니면(손상, 다른 앱의 값) 빈 값으로 본다. 그대로 쓰면 모든 레슨 페이지가 깨진다.
+export const getDone = () => {
+  const done = read(KEY, []);
+  return new Set(Array.isArray(done) ? done : []);
+};
 export const getLast = () => read(LAST, null);
-export const getQuiz = () => read(QUIZ, {});
+export const getQuiz = () => {
+  const quiz = read(QUIZ, {});
+  return quiz && typeof quiz === 'object' ? quiz : {};
+};
 
 // 퀴즈 점수는 가장 좋았던 결과만 남긴다. 다 맞히면 레슨도 완료로 친다.
 export function saveQuiz(id, right, total) {
